@@ -3,58 +3,18 @@
 version: v0.4
 project:
   name: Autocorrelation congruences, energy floors, odd Barker lengths, Barker arrays and Fenchel-dual lower bounds for binary sequences
-  description: For aperiodic binary sequences s in {-1, 1}^N, let C_k denote the lag-k autocorrelation
-    and E = sum C_k^2 the energy. This formalization proves the skew-symmetric odd-lag vanishing, even-lag
-    mod-4, and energy mod-8 congruences, together with the general binary energy congruences modulo 4
-    and modulo 8 (for every length E mod 8 is N/2 - N + S0^2 + S1^2 (N even) or (N - 1)/2 + 2 S0 S1
-    (N odd), with S0 and S1 the sums of the signs at even and odd positions, which for N = 2 mod 4 is
-    the constant 3N/2 - 2), and for odd N modulo 16 (E is E(1) + (S0^2 - n0^2) + (S1^2 - n1^2) + 2(N - 3)(n1 - S1)
-    mod 16, so E = S0^2 + S1^2 mod 16 at N = 67, with n0 = (N + 1)/2 and n1 = (N - 1)/2), and for even N
-    modulo 16 (with m = N/2, E is E(1) + (S0^2 - m^2) + (S1^2 - m^2) + 4(1 - P) mod 16, P the product of the
-    signs at the mirror-pair positions; the odd-length linear term does not carry over). For skew-symmetric
-    sequences of length 2c + 1 the energy mod 32 is a function of the sum S alone, 3S^2 + 5c - 3 (c even) or
-    S^2 + c - 1 (c odd), by induction on the centre. Exactly, E = r(S^2 - N) - c + 16 sum m_k^2 with
-    C_k = r + 4 m_k at the even lags (r = +-1 = N mod 4), so modulo 64 the energy is fixed by S and the number
-    of odd m_k mod 4, and the integrality of the m_k gives an energy floor (for c > 0 strictly above
-    Cauchy-Schwarz when 0 < |sum m_k| < c, equal to it when |sum m_k| is 0 or c) that limits the record searches at N = 121 and 125 (E below 844 and 846) to |S| <= 21. At N = 121 and 125 no function of S gives the skew energy
-    mod 64 (two explicit sequences with equal sums, energies checked by kernel evaluation). At N = 67 to 71 no function
-    of the even and odd sums (and, for even N, the mirror product) gives the energy mod 32. It proves the parity energy floor E >= floor(N/2), with equality exactly
-    for Barker sequences, and for N = 2 mod 4 the floor E >= (3N - 4)/2, attained at N = 2, 6, 10, 14, 18.
-    It proves the theorem of Turyn and Storer that a Barker sequence of odd length N has N in
-    {1, 3, 5, 7, 11, 13} (each of which occurs), following the proof of Schmidt and Willms, and that
-    every odd Barker sequence is skew-symmetric. For every
-    length, a Barker sequence has N in {1, 2, 3, 4, 5, 7, 11, 13} or N = 4t^2, since for N = 0 mod 4 the
-    square of the sum of the signs equals N. It proves the theorem of Eliahou, Kervaire and Saffari that the
-    length of a binary Golay pair has no prime factor p = 3 mod 4, by a gcd argument over F_p[X], and
-    hence that a Barker length N > 13 is 4t^2 with no prime factor of t congruent to 3 mod 4.
-    Conversely it proves Turyn's product of Golay pairs and that Golay pairs exist at every length 2^x 10^y 26^z.
-    It proves that Golay pairs of length L >= 2 have L even and S_a^2 + S_b^2 = 2L.
-    For a Golay pair (a, b) of length L the concatenations (a|b, a|-b) are a Golay pair with energy
-    E(a|b) = L^2 - 2E(a), which gives the exact energy 6E = 4^m - (-2)^m of the Rudin-Shapiro sequences
-    of length 2^m and their merit factor tending to 3 (Littlewood).
-    For the Legendre sequence of an odd prime p it proves C_k + C_{p-k} = -1 + chi(k) + chi(-k) for
-    0 < k < p, equal to -1 at every such lag when p = 3 mod 4, and the same for every rotation of the sequence.
-    For an m-sequence (-1)^{tr(alpha^i)} over a field of 2^m elements it proves C_k + C_{N-k} = -1 for 0 < k < N.
-    More generally, the +-1 sequence of a cyclic (v, k, lambda) difference set has C_t + C_{v-t} = v - 4(k - lambda)
-    for 0 < t < v.
-    Over any finite abelian group of order greater than one, a perfect binary array (all nonzero periodic
-    correlations 0) has order 4u^2.
-    For integer complementary pairs, a prime congruent to 3 mod 4 that divides the weight sum a_i^2 + sum b_i^2
-    must divide at least one of the four end entries, so ternary pairs with ends +-1 have no such prime in their weight.
-    Merging dimensions turns a Golay array pair of any dimension into a Golay sequence pair, so no prime
-    3 mod 4 divides the size s_1 ... s_d of a Golay array pair.
-    Conversely, Golay array pairs exist with any sides 2^x 10^y 26^z in every dimension, by a Turyn-type
-    product of a sequence pair with an array pair.
-    In two dimensions it proves the Barker array theorem of Davis, Jedwab and Smith (an s x t Barker array
-    with s, t > 1 is 2 x 2) and its energy form, and in three or more dimensions the theorem of Jedwab and
-    Parker that no Barker array with all sides > 1 exists, through their merge of two dimensions into one, and the energy floor in every dimension (the number of
-    nonzero lags with odd overlap, reached exactly by Barker arrays, and exceeded by at least three for arrays with at least three sides, all greater than one). The off-peak energy of an s x t binary array is at least
-    st - (st mod 2), with equality exactly for Barker arrays, and at least st - (st mod 2) + 4 when s, t > 1
-    and the array is not 2 x 2. The energy of a binary array is determined modulo 16 by its four parity-character sums, an
-    explicit formula that reduces to the one-dimensional mod-8 law for s = 1. In addition, it establishes the Fenchel-Young bound for the per-lag
-    box penalty (for every b >= 0; the dual function is the exact convex conjugate only when also Q + b >= 0), a Fenchel-dual lower bound over all completions of a partial sign assignment for arbitrary
-    multipliers, and a free-product transfer dual bound that shifts weight from quadratic free-sign products
-    onto linear terms.
+  description: |-
+    For aperiodic binary sequences s in {-1, 1}^N, with lag-k autocorrelation C_k and energy E = sum C_k^2, this formalization proves congruences, energy floors and nonexistence theorems for low-autocorrelation sequences and arrays, together with classical constructions. Exact formulas, hypotheses and ranges are given in the README.
+
+    Congruences. At every length E mod 8 is fixed by the sums S0 and S1 of the signs at even and odd positions, and E mod 16 by the same sums (and, for even N, the product of the signs at mirror-pair positions). For skew-symmetric sequences of length N = 2c + 1, E mod 32 is a function of the sum S alone. Exactly, E = r(S^2 - N) - c + 16 sum m_k^2 with C_k = r + 4 m_k at the even lags (r = +-1 = N mod 4), so E mod 64 is fixed by S and the number of odd m_k, and the integrality of the m_k gives an energy floor, above Cauchy-Schwarz, that limits skew-symmetric sequences below the best known energies at N = 121 and 125 to |S| <= 21. Explicit pairs of sequences show that at N = 67 to 71 the even and odd sums (with the mirror product for even N) do not fix E mod 32, and that at N = 121 and 125 the sum S does not fix the skew energy mod 64.
+
+    Energy floors and Barker sequences. E >= floor(N/2), with equality exactly for Barker sequences, and E >= (3N - 4)/2 for N = 2 mod 4. A Barker sequence of odd length has N in {1, 3, 5, 7, 11, 13} (Turyn and Storer, following Schmidt and Willms) and is skew-symmetric. Every Barker length lies in {1, 2, 3, 4, 5, 7, 11, 13} or has the form 4t^2, and for N > 13 the number t has no prime factor congruent to 3 mod 4.
+
+    Golay pairs and classical sequences. The length of a binary Golay pair has no prime factor congruent to 3 mod 4 (Eliahou, Kervaire and Saffari); Golay pairs exist at every length 2^x 10^y 26^z (Turyn's product), and their concatenations give the exact energy and limiting merit factor 3 of the Rudin-Shapiro sequences. The formalization also proves the symmetric correlation identities of Legendre sequences, m-sequences and cyclic difference sets, that a perfect binary array over a finite abelian group of order greater than one has order 4u^2, and a divisibility condition on integer complementary pairs.
+
+    Arrays. No prime congruent to 3 mod 4 divides the size of a Golay array pair, and such pairs exist with all sides of the form 2^x 10^y 26^z in every dimension. The only two-dimensional Barker array with both sides greater than one is 2 x 2 (Davis, Jedwab and Smith), and none with all sides greater than one exists in three or more dimensions (Jedwab and Parker). Array energies obey floors attained exactly by Barker arrays and a mod-16 law in four parity-character sums.
+
+    Dual lower bounds. A Fenchel-Young bound for the per-lag box penalty, a Fenchel-dual lower bound on the energy over all completions of a partial sign assignment, and a free-product transfer bound.
   authors:
   - Tristan Hearn
   license: Apache-2.0
