@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.ilean
+*.olean.server
+*.olean.private
+*.trace
+*.export
+*.ndjson
+.DS_Store
+._*

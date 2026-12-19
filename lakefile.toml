@@ -1,0 +1,22 @@
+name = "Labs"
+version = "0.1.0"
+defaultTargets = ["Labs", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "a7bad5ae42e320dcf36ebf887120108d5239c727"
+
+[[lean_lib]]
+name = "Labs"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,244 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: v0.4
+project:
+  name: Autocorrelation congruences, energy floors, odd Barker lengths, Barker arrays and Fenchel-dual lower bounds for binary sequences
+  description: For aperiodic binary sequences s in {-1, 1}^N, let C_k denote the lag-k autocorrelation
+    and E = sum C_k^2 the energy. This formalization proves the skew-symmetric odd-lag vanishing, even-lag
+    mod-4, and energy mod-8 congruences, together with the general binary energy congruences modulo 4
+    and modulo 8 (for every length E mod 8 is N/2 - N + S0^2 + S1^2 (N even) or (N - 1)/2 + 2 S0 S1
+    (N odd), with S0 and S1 the sums of the signs at even and odd positions, which for N = 2 mod 4 is
+    the constant 3N/2 - 2), and for odd N modulo 16 (E is E(1) + (S0^2 - n0^2) + (S1^2 - n1^2) + 2(N - 3)(n1 - S1)
+    mod 16, so E = S0^2 + S1^2 mod 16 at N = 67, with n0 = (N + 1)/2 and n1 = (N - 1)/2), and for even N
+    modulo 16 (with m = N/2, E is E(1) + (S0^2 - m^2) + (S1^2 - m^2) + 4(1 - P) mod 16, P the product of the
+    signs at the mirror-pair positions; the odd-length linear term does not carry over). For skew-symmetric
+    sequences of length 2c + 1 the energy mod 32 is a function of the sum S alone, 3S^2 + 5c - 3 (c even) or
+    S^2 + c - 1 (c odd), by induction on the centre. Exactly, E = r(S^2 - N) - c + 16 sum m_k^2 with
+    C_k = r + 4 m_k at the even lags (r = +-1 = N mod 4), so modulo 64 the energy is fixed by S and the number
+    of odd m_k mod 4, and the integrality of the m_k gives an energy floor (for c > 0 strictly above
+    Cauchy-Schwarz when 0 < |sum m_k| < c, equal to it when |sum m_k| is 0 or c) that limits the record searches at N = 121 and 125 (E below 844 and 846) to |S| <= 21. At N = 121 and 125 no function of S gives the skew energy
+    mod 64 (two explicit sequences with equal sums, energies checked by kernel evaluation). At N = 67 to 71 no function
+    of the even and odd sums (and, for even N, the mirror product) gives the energy mod 32. It proves the parity energy floor E >= floor(N/2), with equality exactly
+    for Barker sequences, and for N = 2 mod 4 the floor E >= (3N - 4)/2, attained at N = 2, 6, 10, 14, 18.
+    It proves the theorem of Turyn and Storer that a Barker sequence of odd length N has N in
+    {1, 3, 5, 7, 11, 13} (each of which occurs), following the proof of Schmidt and Willms, and that
+    every odd Barker sequence is skew-symmetric. For every
+    length, a Barker sequence has N in {1, 2, 3, 4, 5, 7, 11, 13} or N = 4t^2, since for N = 0 mod 4 the
+    square of the sum of the signs equals N. It proves the theorem of Eliahou, Kervaire and Saffari that the
+    length of a binary Golay pair has no prime factor p = 3 mod 4, by a gcd argument over F_p[X], and
+    hence that a Barker length N > 13 is 4t^2 with no prime factor of t congruent to 3 mod 4.
+    Conversely it proves Turyn's product of Golay pairs and that Golay pairs exist at every length 2^x 10^y 26^z.
+    It proves that Golay pairs of length L >= 2 have L even and S_a^2 + S_b^2 = 2L.
+    For a Golay pair (a, b) of length L the concatenations (a|b, a|-b) are a Golay pair with energy
+    E(a|b) = L^2 - 2E(a), which gives the exact energy 6E = 4^m - (-2)^m of the Rudin-Shapiro sequences
+    of length 2^m and their merit factor tending to 3 (Littlewood).
+    For the Legendre sequence of an odd prime p it proves C_k + C_{p-k} = -1 + chi(k) + chi(-k) for
+    0 < k < p, equal to -1 at every such lag when p = 3 mod 4, and the same for every rotation of the sequence.
+    For an m-sequence (-1)^{tr(alpha^i)} over a field of 2^m elements it proves C_k + C_{N-k} = -1 for 0 < k < N.
+    More generally, the +-1 sequence of a cyclic (v, k, lambda) difference set has C_t + C_{v-t} = v - 4(k - lambda)
+    for 0 < t < v.
+    Over any finite abelian group of order greater than one, a perfect binary array (all nonzero periodic
+    correlations 0) has order 4u^2.
+    For integer complementary pairs, a prime congruent to 3 mod 4 that divides the weight sum a_i^2 + sum b_i^2
+    must divide at least one of the four end entries, so ternary pairs with ends +-1 have no such prime in their weight.
+    Merging dimensions turns a Golay array pair of any dimension into a Golay sequence pair, so no prime
+    3 mod 4 divides the size s_1 ... s_d of a Golay array pair.
+    Conversely, Golay array pairs exist with any sides 2^x 10^y 26^z in every dimension, by a Turyn-type
+    product of a sequence pair with an array pair.
+    In two dimensions it proves the Barker array theorem of Davis, Jedwab and Smith (an s x t Barker array
+    with s, t > 1 is 2 x 2) and its energy form, and in three or more dimensions the theorem of Jedwab and
+    Parker that no Barker array with all sides > 1 exists, through their merge of two dimensions into one, and the energy floor in every dimension (the number of
+    nonzero lags with odd overlap, reached exactly by Barker arrays, and exceeded by at least three for arrays with at least three sides, all greater than one). The off-peak energy of an s x t binary array is at least
+    st - (st mod 2), with equality exactly for Barker arrays, and at least st - (st mod 2) + 4 when s, t > 1
+    and the array is not 2 x 2. The energy of a binary array is determined modulo 16 by its four parity-character sums, an
+    explicit formula that reduces to the one-dimensional mod-8 law for s = 1. In addition, it establishes the Fenchel-Young bound for the per-lag
+    box penalty (for every b >= 0; the dual function is the exact convex conjugate only when also Q + b >= 0), a Fenchel-dual lower bound over all completions of a partial sign assignment for arbitrary
+    multipliers, and a free-product transfer dual bound that shifts weight from quadratic free-sign products
+    onto linear terms.
+  authors:
+  - Tristan Hearn
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tristan Hearn
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude (Anthropic)
+    - Gemini (Google)
+    framework: Claude Code, Antigravity
+  - method: manual
+    notes: Human-directed mathematical formulation, theorem selection, and review; Lean 4 proofs drafted
+      and iterated with coding-agent assistance.
+review:
+  status: author-verified
+  notes: Author-reviewed statements and proofs; mechanically verified with lake comparator under standard
+    axioms.
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  msc2020:
+  - 05B30
+  - 94A55
+  - 90C27
+sources:
+- title: A class of finite binary sequences with alternate auto-correlation values equal to zero
+  type: paper
+  relationship: adapts
+  authors:
+  - Marcel J. E. Golay
+  note: IEEE Trans. Inform. Theory IT-18(3), 449-450 (1972). Golay shows that skew-symmetric binary
+    sequences of odd length have zero odd-lag autocorrelations; corr_odd_eq_zero proves this for
+    integer-valued skew-symmetric sequences, without the sign condition.
+- title: Proof of the Barker array conjecture
+  type: paper
+  relationship: adapts
+  authors:
+  - James A. Davis
+  - Jonathan Jedwab
+  - Ken W. Smith
+  id: 10.1090/S0002-9939-07-08703-5
+  note: Proc. Amer. Math. Soc. 135 (2007), 2011-2018. barker_array follows the paper's route (the mod-4
+    invariance of the column-periodic correlation, the row transform at a primitive t-th root of unity, the
+    single nonzero row, and Dmitriev's bound for odd t), arranged as one row lemma applied to the array and
+    its transpose, with Dmitriev's bound in the form |sum_j a_j z^j| <= t - |sum_j a_j| used for every odd t.
+    The energy forms arrayEnergy_ge, arrayEnergy_eq_iff and arrayEnergy_ge_add_four are corollaries.
+- title: There are no Barker arrays having more than two dimensions
+  type: paper
+  relationship: adapts
+  authors:
+  - Jonathan Jedwab
+  - Matthew G. Parker
+  id: 10.1007/s10623-007-9060-y
+  note: Designs, Codes and Cryptography (2007). barkerBox_merge is the paper's projection of an s x t x ...
+    Barker array to an st x ... one, with the parity of neighbouring overlaps; no_barker_box iterates it
+    down to two dimensions and applies barker_array. The proof here follows the route as summarized in
+    Jedwab's 2008 survey of Barker sequence alternatives.
+- title: Evidence of scaling advantage for the quantum approximate optimization algorithm on a classically intractable problem
+  type: paper
+  relationship: background
+  authors:
+  - Ruslan Shaydulin
+  id: https://arxiv.org/abs/2308.02342
+  note: Science Advances 10 (2024), eadm6761 (first of 29 authors). Uses LABS as a benchmark for QAOA against branch-and-bound
+    solvers; background for why exact LABS searches and their pruning bounds matter.
+- title: On the nonexistence of Barker arrays and related matters
+  type: paper
+  relationship: background
+  authors:
+  - Sabah Alquaddoomi
+  - Robert A. Scholtz
+  id: 10.1109/18.42220
+  note: IEEE Trans. Inform. Theory 35 (1989), 1048-1057. States the Barker array conjecture.
+- title: Lean development in this repository
+  type: other
+  relationship: other
+  authors:
+  - Tristan Hearn
+  note: Formalizes in this repository the mod-4 and mod-8 congruences (corr_even_mod_four,
+    energy_skew_mod_eight, energy_mod_four, energy_mod_eight), which are elementary consequences of
+    s_i^2 = 1, the parity energy floors (energy_ge_half, energy_eq_half_iff, energy_ge_of_two_mod_four,
+    two_mod_four_floor_attained), which follow from the same congruences, the Fenchel-Young bound for the per-lag penalty, and the box and free-product transfer
+    dual certificates. The certificates adapt standard box and convex-conjugate bounds and the affine
+    lower bounds for a signed product of binary variables to energy minimization; whether these
+    certificates have appeared before is unknown.
+- title: 'Computability of global solutions to factorable nonconvex programs: Part I - Convex
+    underestimating problems'
+  type: paper
+  relationship: background
+  authors:
+  - Garth P. McCormick
+  id: 10.1007/BF01580665
+- title: On binary sequences
+  type: paper
+  relationship: formalizes
+  authors:
+  - Richard Turyn
+  - James Storer
+  id: 10.1090/S0002-9939-1961-0125026-2
+  note: Proc. Amer. Math. Soc. 12 (1961), 394-399. barker_odd is the theorem of this paper (odd Barker
+    lengths are at most 13); the proof formalized is that of Schmidt and Willms.
+- title: Barker sequences of odd length
+  type: paper
+  relationship: adapts
+  authors:
+  - Kai-Uwe Schmidt
+  - Jürgen Willms
+  id: arXiv:1501.06035
+  note: barker_odd follows this proof (Lemmas 2 to 4 and the final case analysis), written with the
+    neighbour products d_k = A_k A_{k+1} in place of run lengths; Lemma 4 is one summation by parts.
+- title: Golay complementary array pairs
+  type: paper
+  relationship: formalizes
+  authors:
+  - Jonathan Jedwab
+  - Matthew G. Parker
+  id: 10.1007/s10623-007-9088-z
+  note: Des. Codes Cryptogr. 44 (2007), 209-216. Projection of a Golay array pair to a sequence pair (golayBox_merge,
+    golay_box_prime) and constructions of array pairs; golay_box_exists is the product construction proved here.
+- title: A new restriction on the lengths of Golay complementary sequences
+  type: paper
+  relationship: formalizes
+  authors:
+  - Shalom Eliahou
+  - Michel Kervaire
+  - Bahman Saffari
+  id: 10.1016/0097-3165(90)90046-Y
+  note: J. Combin. Theory Ser. A 55 (1990), 49-59. golay_prime is their theorem on Golay lengths; the proof
+    here is a short gcd argument in F_p[X] written for this entry.
+- title: Complementary series
+  type: paper
+  relationship: formalizes
+  authors:
+  - Marcel J. E. Golay
+  id: 10.1109/TIT.1961.1057620
+  note: IRE Trans. Inform. Theory 7 (1961), 82-87. golay_even is the even-length theorem for Golay pairs proved
+    there. The seed pairs of lengths 10 and 26 used in golay_exists are Golay's (length 26 in his
+    1962 note on complementary series, Proc. IRE 50, 84).
+- title: Hadamard matrices, Baumert-Hall units, four-symbol sequences, pulse compression, and surface wave encodings
+  type: paper
+  relationship: formalizes
+  authors:
+  - Richard J. Turyn
+  id: 10.1016/0097-3165(74)90056-9
+  note: J. Combin. Theory Ser. A 16 (1974), 313-333. golay_mul is the product of Golay pairs and golay_exists
+    the existence at every length 2^x 10^y 26^z; the polynomial proof here is written for this entry.
+- title: On polynomials sum of +-z^m, sum of exp(alpha_m i) z^m, z = exp(theta i)
+  type: paper
+  relationship: formalizes
+  authors:
+  - John E. Littlewood
+  id: 10.1112/jlms/s1-41.1.367
+  note: J. London Math. Soc. 41 (1966), 367-376. rs_energy is the exact L4 norm of the Rudin-Shapiro
+    polynomials computed there, in energy form; the proof here goes through golay_cat_energy.
+- title: Determination of the merit factor of Legendre sequences
+  type: paper
+  relationship: background
+  authors:
+  - Tom Høholdt
+  - Helge Elbrønd Jensen
+  id: 10.1109/18.2620
+  note: IEEE Trans. Inform. Theory 34 (1988), 161-164. Background for Legendre sequences as merit-factor
+    constructions; legendre_corr is the periodic two-valued correlation they start from.
+- title: Counterexamples to Theorem 1 of Turyn's and Storer's paper "On binary sequences"
+  type: paper
+  relationship: background
+  authors:
+  - Jürgen Willms
+  id: arXiv:1404.4833
+  note: Shows that part (iv) of the 1961 paper's Theorem 1 fails as stated, the reason for following the
+    later proof.
+- title: Exhaustive search for low-autocorrelation binary sequences
+  type: paper
+  relationship: background
+  authors:
+  - Stephan Mertens
+  id: 10.1088/0305-4470/29/18/005
+- title: Low autocorrelation binary sequences
+  type: paper
+  relationship: background
+  authors:
+  - Tom Packebusch
+  - Stephan Mertens
+  note: J. Phys. A 49 (2016) 165001; arXiv 1512.02475. Branch-and-bound for the minimum energy.
