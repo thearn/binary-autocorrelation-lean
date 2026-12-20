@@ -1,5 +1,7 @@
 # binary-autocorrelation-lean
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000063.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000063)
+
 A Lean 4 formalization of congruences, energy floors, nonexistence theorems and dual lower bounds for binary
 sequences and binary arrays with low autocorrelation.
 
